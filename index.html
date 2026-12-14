@@ -28,6 +28,28 @@
       <button class="btn stone ip" type="button"><span data-config="ip"></span><span class="hint" aria-live="polite">Click to copy IP</span></button>
       <a class="btn discord" href="/discord">Join our Discord</a>
     </div>
+
+    <section class="box join" aria-labelledby="join-title">
+      <h2 id="join-title">How to join</h2>
+      <div class="tabs" role="tablist">
+        <button class="btn stone" type="button" role="tab" id="tab-java" aria-controls="java" aria-selected="true">Java</button>
+        <button class="btn stone" type="button" role="tab" id="tab-bedrock" aria-controls="bedrock" aria-selected="false">Bedrock</button>
+      </div>
+      <ol id="java" role="tabpanel" aria-labelledby="tab-java">
+        <li>Open Minecraft Java Edition <span data-config="java"></span></li>
+        <li>Multiplayer, then Add Server</li>
+        <li>Server Address: <b data-config="ip"></b></li>
+        <li>Done, then join</li>
+      </ol>
+      <ol id="bedrock" role="tabpanel" aria-labelledby="tab-bedrock" hidden>
+        <li>Open Minecraft (Bedrock) <span data-config="bedrock"></span></li>
+        <li>Play, Servers tab, then Add Server</li>
+        <li>Server Address: <b data-config="ip"></b></li>
+        <li>Port: <b data-config="bedrockPort"></b></li>
+        <li>Save, then join</li>
+        <li class="note">Xbox, PlayStation and Switch can't add servers yet. Join from a phone, tablet or PC.</li>
+      </ol>
+    </section>
     <p class="source">This site is open source.<br><a href="https://github.com/duskfort/website" target="_blank" rel="noopener">View it on GitHub <span aria-hidden="true">↗</span></a></p>
   </main>
   <script src="/config.js"></script>

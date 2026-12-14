@@ -60,6 +60,17 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
 // Fill in values from config.js
 document.querySelectorAll('[data-config]').forEach(el => (el.textContent = CONFIG[el.dataset.config]));
 
+// How to join tabs; phones and tablets start on Bedrock
+const tabs = document.querySelectorAll('[role="tab"]');
+function pick(tab) {
+  tabs.forEach(t => {
+    t.setAttribute('aria-selected', t === tab);
+    document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
+  });
+}
+tabs.forEach(t => t.addEventListener('click', () => pick(t)));
+if (tabs.length && matchMedia('(pointer: coarse)').matches) pick(document.getElementById('tab-bedrock'));
+
 const ip = document.querySelector('.ip');
 if (ip) ip.addEventListener('click', async () => {
   const hint = ip.querySelector('.hint');
