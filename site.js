@@ -1,23 +1,4 @@
-// Pause animations (WCAG 2.2.2). Starts paused for the reduced-motion setting; the button choice is remembered.
-const root = document.documentElement;
-const mouse = { x: -1e4, y: -1e4 }; // cursor position for the star push
-let saved = null;
-try { saved = localStorage.getItem('still'); } catch {} // storage can be blocked; then nothing is remembered
-root.classList.toggle('still', saved ? saved === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches);
-const pause = document.querySelector('.pause');
-function showPause() {
-  const still = root.classList.contains('still');
-  pause.setAttribute('aria-pressed', still);
-  pause.textContent = still ? 'Play animations' : 'Pause animations';
-}
-showPause();
-pause.addEventListener('click', () => {
-  root.classList.toggle('still');
-  try { localStorage.setItem('still', root.classList.contains('still') ? '1' : '0'); } catch {}
-  mouse.x = mouse.y = -1e4; // let pushed stars settle back
-  showPause();
-});
-
+// Christmas lights
 const colors = ['#ff5555', '#55ff55', '#5555ff', '#ffff55', '#ff55ff', '#55ffff'];
 const lights = document.querySelector('.lights');
 for (let i = 0; i < 100; i++) { // enough for a 4000px-wide screen; extras clip
@@ -27,6 +8,26 @@ for (let i = 0; i < 100; i++) { // enough for a 4000px-wide screen; extras clip
   b.style.animationDelay = (i % 3) * 0.5 + 's';
   lights.appendChild(b);
 }
+
+// Pause animations (WCAG 2.2.2). Starts paused for the reduced-motion setting; the button choice is remembered.
+const root = document.documentElement;
+const mouse = { x: -1e4, y: -1e4 }; // cursor position for the star push
+let saved = null;
+try { saved = localStorage.getItem('still'); } catch {} // storage can be blocked; then nothing is remembered
+root.classList.toggle('still', saved ? saved === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches);
+const pause = document.querySelector('.pause');
+function showPause() {
+  const still = root.classList.contains('still');
+  pause.textContent = still ? 'Play animations' : 'Pause animations';
+  for (const b of lights.children) b.style.animationName = still ? 'none' : '';
+}
+showPause();
+pause.addEventListener('click', () => {
+  root.classList.toggle('still');
+  try { localStorage.setItem('still', root.classList.contains('still') ? '1' : '0'); } catch {}
+  mouse.x = mouse.y = -1e4; // let pushed stars settle back
+  showPause();
+});
 
 // Stars: fixed random spots over a 4K-sized field, so resizing only shows more or fewer of them
 const sky = document.querySelector('.stars');

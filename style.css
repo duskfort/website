@@ -21,8 +21,6 @@ body {
 .bulb { flex: none; width: 10px; height: 14px; margin-top: 8px; position: relative; animation: twinkle 1.6s steps(2) infinite; }
 .bulb::before { content: ''; position: absolute; left: 3px; top: -3px; width: 4px; height: 4px; background: #555; }
 @keyframes twinkle { 50% { filter: brightness(.4); } }
-/* Paused by the reduced-motion setting or the pause button (WCAG 2.2.2) */
-.still .bulb { animation: none; }
 
 /* Stone panel */
 main { --logo: clamp(120px, 34vw, 160px); margin: auto; padding: calc(var(--logo) * .7 + 40px) 16px 80px; }
@@ -75,12 +73,16 @@ h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1.625rem
 /* Footer: open source link, pause button, accessibility contact */
 .source { margin: 22px 0 0; font-size: .625rem; line-height: 1.8; color: #c6c6c6; text-align: center; }
 .source p { margin: 0 0 10px; }
-.source a, .source button { display: inline-block; padding: 6px 2px; color: #55ffff; text-decoration: underline; text-underline-offset: 4px; }
-.source button { font: inherit; background: none; border: 0; cursor: pointer; }
-.source a:hover, .source button:hover { text-decoration-thickness: 3px; }
-.source a:focus-visible, .source button:focus-visible { outline: 3px solid #ffff55; outline-offset: 2px; }
+.source a { display: inline-block; padding: 6px 2px; color: #55ffff; text-decoration: underline; text-underline-offset: 4px; }
+.source a:hover { text-decoration-thickness: 3px; }
+.source a:focus-visible { outline: 3px solid #ffff55; outline-offset: 2px; }
 .source a span { display: inline-block; transition: transform .15s; }
 .source a:hover span { transform: translate(2px, -2px); }
+
+/* Small stone button; the icon is pause bars, or a play arrow when paused */
+.pause { display: inline-flex; align-items: center; gap: 10px; width: auto; margin: 6px 0; padding: 10px 14px; font-size: .625rem; }
+.pause::before { content: ''; width: 10px; height: 10px; background: linear-gradient(90deg, #ffff55 0 35%, transparent 35% 65%, #ffff55 65%); }
+.still .pause::before { background: #ffff55; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* Read by screen readers, not shown */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
