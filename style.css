@@ -1,19 +1,28 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   font-family: 'Press Start 2P', monospace;
   color: #fff;
-  background: linear-gradient(transparent calc(100% - 56px), #26351a calc(100% - 56px)) fixed, #0d1330;
+  background: #0d1330;
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow-x: hidden;
 }
 
-/* Starry sky canvas, drawn by site.js; stops above the grass strip */
-.stars { position: fixed; top: 0; left: 0; width: 100%; height: calc(100% - 56px); z-index: -1; pointer-events: none; }
+/* Grass blocks along the end of the page: 8px art at 8x */
+body::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: -1; background: url(/grass.png?v=9) center / auto 64px repeat-x; image-rendering: pixelated; }
+
+/* Starry sky canvas, drawn by site.js */
+.stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* One-off twinkling stars, added by site.js: a plus-shaped sparkle, bigger when brighter */
+.twinkle { position: fixed; width: var(--px); height: var(--px); z-index: -1; background: #fff; opacity: 0; pointer-events: none; animation: glint 2s ease-in-out;
+  box-shadow: var(--px) 0 #ffffffb3, calc(-1 * var(--px)) 0 #ffffffb3, 0 var(--px) #ffffffb3, 0 calc(-1 * var(--px)) #ffffffb3; }
+@keyframes glint { 50% { opacity: var(--glow); } }
 
 /* Christmas lights: a fixed set of bulbs, the extras just clip off narrow screens */
 .lights { position: fixed; top: 0; left: 0; right: 0; height: 28px; display: flex; gap: 30px; padding-left: 14px; overflow: hidden; z-index: 2; pointer-events: none; }
@@ -23,7 +32,7 @@ body {
 @keyframes twinkle { 50% { filter: brightness(.4); } }
 
 /* Stone panel */
-main { --logo: clamp(120px, 34vw, 160px); margin: auto; padding: calc(var(--logo) * .7 + 40px) 16px 80px; }
+main { --logo: clamp(120px, 34vw, 160px); display: flex; flex-direction: column; align-items: center; margin: auto; padding: calc(var(--logo) * .7 + 40px) 16px calc(40px + 2.5rem); }
 .box {
   position: relative;
   width: min(380px, calc(100vw - 32px));
@@ -61,14 +70,15 @@ h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1.625rem
 .ip .hint { display: block; margin-top: 8px; font-size: .625rem; color: #ffff55; text-shadow: 1px 1px 0 #3f3f00; }
 
 /* How to join */
-.join { margin-top: 28px; padding: 22px 20px; text-align: left; }
-.join h2 { margin: 0; font-size: .875rem; font-weight: normal; text-align: center; text-shadow: 2px 2px 0 #3f3f3f; }
+.join { margin-top: 28px; padding: 22px 20px; }
+.join h2 { margin: 0; font-size: .875rem; font-weight: normal; text-shadow: 2px 2px 0 #3f3f3f; }
 .tabs { display: flex; gap: 10px; }
 .tabs .btn { flex: 1; }
 .tabs [aria-pressed="true"] { background: #3f3f3f; box-shadow: inset 3px 3px 0 #2a2a2a, inset -3px -3px 0 #5a5a5a; border-color: #fff; }
-.join ol { margin: 18px 0 0; padding-left: 22px; font-size: .625rem; line-height: 2.2; }
+.join ol { margin: 18px 0 0; padding: 0; list-style: none; font-size: .625rem; line-height: 1.6; }
+.join li + li { margin-top: 8px; }
 .join b { font-weight: normal; color: #ffff55; overflow-wrap: anywhere; }
-.join .note { list-style: none; margin: 10px 0 0 -22px; color: #fff; line-height: 1.9; }
+.join .note { margin-top: 14px; color: #fff; line-height: 1.9; }
 
 /* Footer: open source link, pause button, accessibility contact */
 .source { margin: 22px 0 0; font-size: .625rem; line-height: 1.8; color: #c6c6c6; text-align: center; }
@@ -79,10 +89,23 @@ h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1.625rem
 .source a span { display: inline-block; transition: transform .15s; }
 .source a:hover span { transform: translate(2px, -2px); }
 
-/* Small stone button; the icon is pause bars, or a play arrow when paused */
-.pause { display: inline-flex; align-items: center; gap: 10px; width: auto; margin: 6px 0; padding: 10px 14px; font-size: .625rem; }
+/* Small stone button on the grass at the end of the page; the icon is pause bars, or a play arrow when paused */
+.pause { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; align-items: center; gap: 10px; width: fit-content; margin: 0 auto; padding: 10px 14px; font-size: .625rem; }
 .pause::before { content: ''; width: 10px; height: 10px; background: linear-gradient(90deg, #ffff55 0 35%, transparent 35% 65%, #ffff55 65%); }
 .still .pause::before { background: #ffff55; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* Computers: boxes side by side and a one-line footer, so the page fits without scrolling */
+@media (min-width: 900px) {
+  main { padding: 136px 16px calc(32px + 2.5rem); }
+  .panels { display: grid; grid-template-columns: 380px 440px; gap: 28px; }
+  .panels .box { width: auto; }
+  .join { display: grid; grid-template-rows: auto auto 1fr; margin-top: 0; }
+  /* Both lists share one spot, so switching edition never changes the height */
+  .join ol { grid-area: 3 / 1; align-self: center; }
+  .join ol[hidden] { display: block; visibility: hidden; }
+  .source { display: flex; align-items: center; justify-content: space-between; gap: 28px; width: 848px; }
+  .source p { margin: 0 auto; }
+}
 
 /* Read by screen readers, not shown */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

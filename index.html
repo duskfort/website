@@ -14,12 +14,13 @@
   <link rel="icon" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=13">
 </head>
 <body>
   <canvas class="stars" aria-hidden="true"></canvas>
   <div class="lights" aria-hidden="true"></div>
   <main>
+    <div class="panels">
     <div class="box">
       <img class="logo" src="/logo.png" alt="Duskfort castle logo" width="160" height="160">
       <h1>DUSKFORT</h1>
@@ -36,13 +37,13 @@
         <button class="btn stone" type="button" aria-controls="java" aria-pressed="true">Java</button>
         <button class="btn stone" type="button" aria-controls="bedrock" aria-pressed="false">Bedrock</button>
       </div>
-      <ol id="java" aria-label="Java steps">
+      <ol id="java" role="list" aria-label="Java steps">
         <li>Open Minecraft Java Edition <span data-config="java"></span></li>
         <li>Multiplayer, then Add Server</li>
         <li>Server Address: <b data-config="ip"></b></li>
         <li>Done, then join</li>
       </ol>
-      <ol id="bedrock" aria-label="Bedrock steps" hidden>
+      <ol id="bedrock" role="list" aria-label="Bedrock steps" hidden>
         <li>Open Minecraft (Bedrock) <span data-config="bedrock"></span></li>
         <li>Play, Servers tab, then Add Server</li>
         <li>Server Address: <b data-config="ip"></b></li>
@@ -51,13 +52,14 @@
         <li class="note">Xbox, PlayStation and Switch can't add servers yet. Join from a phone, tablet or PC.</li>
       </ol>
     </section>
+    </div>
     <footer class="source">
       <p>This site is open source.<br><a href="https://github.com/duskfort/website" target="_blank" rel="noopener">View it on GitHub<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
-      <p><button class="btn stone pause" type="button">Pause animations</button></p>
       <p>Trouble using this site? Tell us on <a href="/discord">Discord</a>.</p>
+      <button class="btn stone pause" type="button">Pause animations</button>
     </footer>
   </main>
   <script src="/config.js"></script>
-  <script src="/site.js?v=3"></script>
+  <script src="/site.js?v=13"></script>
 </body>
 </html>

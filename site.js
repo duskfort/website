@@ -20,6 +20,7 @@ function showPause() {
   const still = root.classList.contains('still');
   pause.textContent = still ? 'Play animations' : 'Pause animations';
   for (const b of lights.children) b.style.animationName = still ? 'none' : '';
+  if (still) document.querySelectorAll('.twinkle').forEach(t => t.remove());
 }
 showPause();
 pause.addEventListener('click', () => {
@@ -57,6 +58,30 @@ function draw() {
 }
 addEventListener('resize', fit);
 fit();
+
+// Every moment, one to three stars twinkle at random spots, some brighter than others
+function addTwinkle() {
+  let x, y, tries = 0;
+  do { // look for open sky, not behind a box
+    x = Math.random() * innerWidth;
+    y = 40 + Math.random() * (innerHeight - 120);
+  } while (document.elementFromPoint(x, y)?.closest('.box') && ++tries < 20);
+  const t = document.createElement('div');
+  const glow = 0.6 + Math.random() * 0.4;
+  t.className = 'twinkle';
+  t.style.left = x + 'px';
+  t.style.top = y + 'px';
+  t.style.animationDelay = Math.random() * 0.4 + 's'; // so a group doesn't blink in step
+  t.style.setProperty('--glow', glow);
+  t.style.setProperty('--px', (glow > 0.9 ? 5 : glow > 0.75 ? 4 : 3) + 'px');
+  t.addEventListener('animationend', () => t.remove());
+  document.body.append(t);
+}
+(function twinkle() {
+  setTimeout(twinkle, 300 + Math.random() * 700);
+  if (root.classList.contains('still') || document.hidden) return;
+  for (let n = 1 + Math.floor(Math.random() * 3); n > 0; n--) addTwinkle();
+})();
 
 // Desktop only: stars near the cursor ease a few pixels away from it, then drift back
 if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
