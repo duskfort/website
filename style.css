@@ -21,7 +21,8 @@ body {
 .bulb { flex: none; width: 10px; height: 14px; margin-top: 8px; position: relative; animation: twinkle 1.6s steps(2) infinite; }
 .bulb::before { content: ''; position: absolute; left: 3px; top: -3px; width: 4px; height: 4px; background: #555; }
 @keyframes twinkle { 50% { filter: brightness(.4); } }
-@media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
+/* Paused by the reduced-motion setting or the pause button (WCAG 2.2.2) */
+.still .bulb { animation: none; }
 
 /* Stone panel */
 main { --logo: clamp(120px, 34vw, 160px); margin: auto; padding: calc(var(--logo) * .7 + 40px) 16px 80px; }
@@ -35,8 +36,8 @@ main { --logo: clamp(120px, 34vw, 160px); margin: auto; padding: calc(var(--logo
   box-shadow: inset -5px -5px 0 #4a4a4a, inset 5px 5px 0 #9a9a9a;
 }
 .logo { position: absolute; left: 50%; top: calc(var(--logo) * -.62); width: var(--logo); height: auto; transform: translateX(-50%); }
-h1 { margin: 0; font-size: clamp(20px, 6vw, 26px); font-weight: normal; text-shadow: 3px 3px 0 #3f3f3f; }
-.sub { margin: 14px 0 0; font-size: 10px; line-height: 1.6; color: #ffff55; text-shadow: 1px 1px 0 #3f3f00; }
+h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1.625rem); font-weight: normal; text-shadow: 3px 3px 0 #3f3f3f; }
+.sub { margin: 14px 0 0; font-size: .625rem; line-height: 1.6; color: #ffff55; text-shadow: 1px 1px 0 #3f3f00; }
 
 /* Minecraft-style buttons */
 .btn {
@@ -45,7 +46,7 @@ h1 { margin: 0; font-size: clamp(20px, 6vw, 26px); font-weight: normal; text-sha
   margin: 18px 0 0;
   padding: 13px 10px;
   font: inherit;
-  font-size: clamp(10px, 3vw, 12px);
+  font-size: clamp(.625rem, 3vw, .75rem);
   line-height: 1.4;
   color: #fff;
   text-decoration: none;
@@ -58,23 +59,28 @@ h1 { margin: 0; font-size: clamp(20px, 6vw, 26px); font-weight: normal; text-sha
 .btn:focus-visible { outline: 3px solid #ffff55; outline-offset: 2px; }
 .btn:active { transform: translateY(2px); }
 .discord { background: #5865F2; box-shadow: inset -3px -3px 0 #3c45a5, inset 3px 3px 0 #8891f7; }
-.stone { background: #8b8b8b; box-shadow: inset -3px -3px 0 #555, inset 3px 3px 0 #c6c6c6; }
-.ip .hint { display: block; margin-top: 8px; font-size: 9px; color: #ffff55; text-shadow: 1px 1px 0 #3f3f00; }
+.stone { background: #636363; box-shadow: inset -3px -3px 0 #3f3f3f, inset 3px 3px 0 #8b8b8b; }
+.ip .hint { display: block; margin-top: 8px; font-size: .625rem; color: #ffff55; text-shadow: 1px 1px 0 #3f3f00; }
 
 /* How to join */
 .join { margin-top: 28px; padding: 22px 20px; text-align: left; }
-.join h2 { margin: 0; font-size: 14px; font-weight: normal; text-align: center; text-shadow: 2px 2px 0 #3f3f3f; }
+.join h2 { margin: 0; font-size: .875rem; font-weight: normal; text-align: center; text-shadow: 2px 2px 0 #3f3f3f; }
 .tabs { display: flex; gap: 10px; }
 .tabs .btn { flex: 1; }
-.tabs [aria-selected="true"] { background: #5a5a5a; box-shadow: inset 3px 3px 0 #3a3a3a, inset -3px -3px 0 #777; border-color: #fff; }
-.join ol { margin: 18px 0 0; padding-left: 22px; font-size: 9px; line-height: 2.2; }
+.tabs [aria-pressed="true"] { background: #3f3f3f; box-shadow: inset 3px 3px 0 #2a2a2a, inset -3px -3px 0 #5a5a5a; border-color: #fff; }
+.join ol { margin: 18px 0 0; padding-left: 22px; font-size: .625rem; line-height: 2.2; }
 .join b { font-weight: normal; color: #ffff55; overflow-wrap: anywhere; }
-.join .note { list-style: none; margin: 10px 0 0 -22px; color: #e0e0e0; line-height: 1.9; }
+.join .note { list-style: none; margin: 10px 0 0 -22px; color: #fff; line-height: 1.9; }
 
-/* Open source note */
-.source { margin: 22px 0 0; font-size: 9px; line-height: 1.8; color: #c6c6c6; text-align: center; }
-.source a { color: #55ffff; text-decoration: none; border-bottom: 2px solid transparent; }
-.source a:hover, .source a:focus-visible { border-bottom-color: #55ffff; }
-.source a:focus-visible { outline: 3px solid #ffff55; outline-offset: 2px; }
+/* Footer: open source link, pause button, accessibility contact */
+.source { margin: 22px 0 0; font-size: .625rem; line-height: 1.8; color: #c6c6c6; text-align: center; }
+.source p { margin: 0 0 10px; }
+.source a, .source button { display: inline-block; padding: 6px 2px; color: #55ffff; text-decoration: underline; text-underline-offset: 4px; }
+.source button { font: inherit; background: none; border: 0; cursor: pointer; }
+.source a:hover, .source button:hover { text-decoration-thickness: 3px; }
+.source a:focus-visible, .source button:focus-visible { outline: 3px solid #ffff55; outline-offset: 2px; }
 .source a span { display: inline-block; transition: transform .15s; }
 .source a:hover span { transform: translate(2px, -2px); }
+
+/* Read by screen readers, not shown */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
