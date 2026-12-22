@@ -101,15 +101,16 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
 
 document.querySelectorAll('[data-config]').forEach(el => (el.textContent = CONFIG[el.dataset.config]));
 
+const add = (parent, tag, className, text = '') => {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  parent.append(el);
+  return el;
+};
+
 const staff = document.querySelector('.staff');
 if (staff) for (const person of CONFIG.staff) {
-  const add = (parent, tag, className, text = '') => {
-    const el = document.createElement(tag);
-    el.className = className;
-    el.textContent = text;
-    parent.append(el);
-    return el;
-  };
   const card = add(staff, 'section', 'box card');
   const pic = add(card, 'button', 'pic');
   pic.type = 'button';
@@ -127,6 +128,13 @@ if (staff) for (const person of CONFIG.staff) {
   add(card, 'h2', '', person.name);
   add(card, 'p', 'sub', person.title);
   add(card, 'p', 'job', person.job);
+}
+
+const faq = document.querySelector('.faq');
+if (faq) for (const { question, answer } of CONFIG.faq) {
+  const item = add(faq, 'section', '');
+  add(item, 'h2', '', question);
+  add(item, 'p', '', answer);
 }
 
 const tabs = document.querySelectorAll('.tabs button');
