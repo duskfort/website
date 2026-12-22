@@ -1,6 +1,6 @@
 const CONFIG = {
-  java: '26.3',
-  bedrock: '26.70',
+  java: '26.4.1',
+  bedrock: 'none',
   ip: 'play.duskfort.com',
   bedrockPort: '19132',
   discord: 'https://discord.gg/VnM8eUQxu2',
