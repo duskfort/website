@@ -137,6 +137,17 @@ if (faq) for (const { question, answer } of CONFIG.faq) {
   add(item, 'p', '', answer);
 }
 
+const rules = document.querySelector('.rules');
+if (rules) for (const { heading, list } of CONFIG.rules) {
+  add(rules, 'h2', '', heading);
+  const group = add(rules, 'div', 'sections');
+  for (const { title, text } of list) {
+    const item = add(group, 'section', '');
+    add(item, 'h3', '', title.replaceAll('-', '-\u2060'));
+    add(item, 'p', '', text.replaceAll('-', '-\u2060'));
+  }
+}
+
 const tabs = document.querySelectorAll('.tabs button');
 function pick(tab) {
   tabs.forEach(t => {

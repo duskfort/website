@@ -98,7 +98,7 @@ h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1.625rem
 }
 
 .policy { width: min(848px, calc(100vw - 32px)); padding: 26px 24px; overflow-wrap: anywhere; }
-.policy h2 { margin: 0 0 8px; font-size: .75rem; font-weight: normal; color: #ffff55; text-shadow: 1px 1px 0 #3f3f00; }
+.policy h2, .rules h3 { margin: 0 0 8px; font-size: .75rem; font-weight: normal; color: #ffff55; text-shadow: 1px 1px 0 #3f3f00; }
 .policy section p { margin: 0; font-size: .625rem; line-height: 1.9; }
 .policy section { margin-top: 24px; }
 .plain main { padding-top: 52px; }
@@ -129,6 +129,10 @@ h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1.625rem
 @media (min-width: 900px) { .staff { grid-auto-flow: column; grid-auto-columns: 410px; } .staff .box { width: auto; } }
 
 .faq { margin-top: 22px; padding-top: 2px; text-wrap: balance; }
-.faq h2 { line-height: 1.6; }
+.faq h2, .rules h3 { line-height: 1.6; }
+.rules { margin-top: 22px; text-wrap: balance; }
+.rules h2 { margin: 44px 0 0; font-size: 1rem; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; }
+.rules h2:first-child { margin-top: 0; }
+.rules section:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
