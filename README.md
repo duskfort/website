@@ -12,6 +12,7 @@ The site at [duskfort.com](https://duskfort.com), served by GitHub Pages. Plain 
 - **Rules page**: the full server rules and punishments from `config.js`.
 - **Privacy policy**, and a "Chunk not found" page with a Respawn button for wrong addresses.
 - **Animated background**: string lights and stars that move away from the mouse. A Pause button turns it off and the browser remembers it; it starts off for people whose device asks for less motion.
+- **Search engines**: a description on every page, plus `sitemap.xml` and `robots.txt`.
 - **Link preview** when the site is shared on Discord or elsewhere.
 - No cookies or tracking, and it works with screen readers.
 
@@ -20,6 +21,8 @@ The site at [duskfort.com](https://duskfort.com), served by GitHub Pages. Plain 
 Versions, the server IP, the Discord invite, the donation link, the staff list, the FAQ and the rules are all in [`config.js`](config.js). Edit, commit and push; Pages redeploys within a minute or two.
 
 If you change `style.css` or `site.js`, raise the `?v=` number on their links in `index.html`, `404.html`, `privacy/index.html`, `staff/index.html`, `faq/index.html` and `rules/index.html`, so browsers don't mix old and new files.
+
+A new page needs its own description and `canonical` link, and a line in `sitemap.xml`.
 
 ## Pages
 
