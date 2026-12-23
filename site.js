@@ -109,25 +109,35 @@ const add = (parent, tag, className, text = '') => {
   return el;
 };
 
-const staff = document.querySelector('.staff');
-if (staff) for (const person of CONFIG.staff) {
+for (const staff of document.querySelectorAll('.staff')) for (const person of CONFIG[staff.dataset.list]) {
   const card = add(staff, 'section', 'box card');
-  const pic = add(card, 'button', 'pic');
-  pic.type = 'button';
-  pic.setAttribute('aria-label', `Show ${person.name}'s Discord picture`);
-  pic.setAttribute('aria-pressed', 'false');
-  for (const kind of ['minecraft', 'discord']) {
-    const img = add(pic, 'img', kind);
-    img.alt = '';
-    img.src = person[kind];
-  }
-  pic.addEventListener('click', e => {
-    if (e.detail && matchMedia('(hover: hover)').matches) return;
-    pic.setAttribute('aria-pressed', card.classList.toggle('flip'));
-  });
-  add(card, 'h2', '', person.name);
+  if (person.minecraft) {
+    const pic = add(card, person.discord ? 'button' : 'div', 'pic');
+    for (const kind of ['minecraft', 'discord']) if (person[kind]) {
+      const img = add(pic, 'img', kind);
+      img.alt = '';
+      img.src = person[kind];
+    }
+    if (person.discord) {
+      pic.type = 'button';
+      pic.setAttribute('aria-label', `Show ${person.name}'s Discord profile`);
+      pic.setAttribute('aria-pressed', 'false');
+      pic.addEventListener('click', e => {
+        if (e.detail && matchMedia('(hover: hover)').matches) return;
+        pic.setAttribute('aria-pressed', card.classList.toggle('flip'));
+      });
+    }
+  } else add(card, 'div', 'pic open', '?').setAttribute('aria-hidden', 'true');
   add(card, 'p', 'sub', person.title);
-  add(card, 'p', 'job', person.job);
+  const name = add(card, 'h2', '');
+  add(name, 'span', 'name', person.name);
+  if (person.discord && person.handle) {
+    const handle = add(name, 'span', 'handle');
+    add(handle, 'span', 'sr-only', 'Discord: ');
+    handle.append('@' + person.handle);
+  }
+  if (person.job) add(card, 'p', 'job', person.job);
+  if (person.covering) add(card, 'p', 'job covering', person.covering);
 }
 
 const faq = document.querySelector('.faq');

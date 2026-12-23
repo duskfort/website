@@ -7,7 +7,7 @@ The site at [duskfort.com](https://duskfort.com), served by GitHub Pages. Plain 
 - **How to join**: the Java and Bedrock versions, a button that copies the server address, and steps for each edition (phones and tablets start on Bedrock), with a note for consoles.
 - **Discord button**, and `/discord`, a short link that goes to the invite.
 - **Donate button**, and `/donate`, a short link that goes to our Ko-fi page.
-- **Staff page**: a card per person with their Minecraft picture, which flips to their Discord picture when you point at it or tap it.
+- **Staff page**: a small chart of admins and moderators. Each person's Minecraft picture and name change to their Discord ones when you point at the card or tap the picture. Open roles show a `?` and a link to apply on Discord. While an admin role is open, a flickering red line and a sign show the mods still go to KC1508.
 - **FAQ page**: short questions and answers from `config.js`.
 - **Rules page**: the full server rules and punishments from `config.js`.
 - **Privacy policy**, and a "Chunk not found" page with a Respawn button for wrong addresses.
@@ -26,7 +26,11 @@ If you change `style.css` or `site.js`, raise the `?v=` number on their links in
 - `/`: home
 - `/discord`: redirects to the Discord invite in `config.js`
 - `/donate`: redirects to the donation link in `config.js`
-- `/staff`: staff list from `config.js`; each person has two square pictures in `staff/`, `minecraft` (normal) and `discord` (on hover)
+- `/staff`: `admins` (two) and `mods` (three) from `config.js`. For each person:
+  - `minecraft` and `discord`: square pictures in `staff/`. Without `minecraft` the card counts as an open role; without `discord` the picture doesn't change
+  - `handle`: their Discord name without the `@`, shown together with the Discord picture
+  - `job`: a short description, optional
+  - `covering`: a second, brown tag for a role an admin fills in for. It goes away with the red line and the sign once both admins are filled
 - `/faq`: questions and answers from `config.js`; add, remove or reorder lines under `faq`
 - `/rules`: the rules from `config.js`, under `rules`; keep the numbers the same as in the game
 - `/privacy`: privacy policy

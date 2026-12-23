@@ -5,8 +5,14 @@ const CONFIG = {
   bedrockPort: '19132',
   discord: 'https://discord.gg/VnM8eUQxu2',
   donate: 'https://ko-fi.com/duskfort',
-  staff: [
-    { name: 'KC1508', title: 'Administrator', job: 'Lead Project Developer', minecraft: '/staff/kc1508-minecraft.png', discord: '/staff/kc1508-discord.png' },
+  admins: [
+    { name: 'KC1508', title: 'Admin', job: 'Project Developer', covering: 'Community Manager (for now)', minecraft: '/staff/kc1508-minecraft.png', discord: '/staff/kc1508-discord.png', handle: 'kchaney1508' },
+    { name: 'Open role', title: 'Admin', job: 'Community Manager' },
+  ],
+  mods: [
+    { name: 'Open role', title: 'Mod' },
+    { name: 'AuntieIzzy', title: 'Mod', minecraft: '/staff/auntieizzy-minecraft.png' },
+    { name: 'Open role', title: 'Mod' },
   ],
   faq: [
     { question: 'What is Duskfort?', answer: 'A survival server. It is free to play.' },
