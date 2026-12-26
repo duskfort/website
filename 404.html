@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    const version = location.pathname.match(/^\/updates?\/([^/]+)\/?$/);
+    if (version) {
+      document.documentElement.hidden = true;
+      location.replace('/updates/?v=' + encodeURIComponent(decodeURIComponent(version[1])));
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 · Duskfort</title>
   <meta name="robots" content="noindex">

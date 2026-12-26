@@ -41,6 +41,7 @@ A new page needs its own description and `canonical` link, and a line in `sitema
 - `/faq`: questions and answers from `config.js`; add, remove or reorder lines under `faq`
 - `/rules`: the rules from `config.js`, under `rules`; keep the numbers the same as in the game
 - `/updates`: the changelogs from `changelog.md`; `/updates/?v=1.0.0` opens one, by the exact version name in the file
+- `/updates/1.0.0`: opens that version too. `404.html` sends it to `/updates/?v=1.0.0`, so it works for every version without extra files (only on GitHub Pages, not in the local preview)
 - `/update`: redirects to `/updates`
 - `/privacy`: privacy policy
 - anything else: `404.html`
