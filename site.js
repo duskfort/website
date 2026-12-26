@@ -165,13 +165,13 @@ function readUpdates(text) {
   for (const line of text.split(/\r?\n/)) {
     const [, indent, mark, words] = line.match(/^(\s*)(#+\s|[-*•]\s)?\s*(.*?)\s*$/);
     if (mark === '# ' && !indent) {
-      const [version, ...date] = words.split(/\s+[-–—|]\s+/);
+      const [version, ...date] = words.replaceAll('**', '').split(/\s+[-–—|]\s+/);
       list.push({ version, date: date.join(' - '), sections: [] });
       section = null;
     } else if (list.length && words) {
       const { sections } = list.at(-1);
       const heading = mark?.startsWith('#');
-      if (heading || !section) sections.push(section = { heading: heading ? words : '', lines: [] });
+      if (heading || !section) sections.push(section = { heading: heading ? words.replaceAll('**', '') : '', lines: [] });
       if (!heading) section.lines.push({ words, bullet: !!mark, detail: indent.length > 1 });
     }
   }
@@ -206,11 +206,18 @@ function showUpdates(list) {
       for (const part of words.split(/(`[^`]+`|\*\*[^*]+\*\*)/)) {
         const plain = part.replace(/^(`|\*\*)(.+)\1$/, '$2');
         if (plain === part) line.append(part);
-        else add(line, 'b', '', plain);
+        else if (part[0] === '*') add(line, 'b', '', plain);
+        else {
+          const code = add(line, 'code', '', plain);
+          if (plain[0] === '/') code.dataset.tip = /discord/i.test(heading) ? 'Discord command' : 'In-game command';
+        }
       }
     }
   }
 }
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelector('code:hover')?.removeAttribute('data-tip');
+});
 if (updates) fetch('/changelog.md', { cache: 'no-cache' })
   .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
   .then(text => showUpdates(readUpdates(text)))
@@ -223,7 +230,7 @@ function pick(tab) {
     document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
   });
 }
-const noBedrock = CONFIG.bedrock === 'none';
+const noBedrock = tabs.length && CONFIG.bedrock === 'none';
 const notice = document.getElementById('edition');
 let denied;
 function deny() {
@@ -237,7 +244,7 @@ function deny() {
   clearTimeout(denied);
   denied = setTimeout(() => { mark(false); status.textContent = ''; }, 3000);
 }
-if (tabs.length && noBedrock) {
+if (noBedrock) {
   notice.textContent = "Bedrock isn't supported yet";
   notice.className = 'notice';
   tabs[1].setAttribute('aria-disabled', 'true');

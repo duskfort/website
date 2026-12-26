@@ -22,7 +22,7 @@ The site at [duskfort.com](https://duskfort.com), served by GitHub Pages. Plain 
 
 Versions, the server IP, the Discord invite, the donation link, the staff list, the FAQ and the rules are all in [`config.js`](config.js). Edit, commit and push; Pages redeploys within a minute or two.
 
-Changelogs are in [`changelog.md`](changelog.md), a plain text file with an example at the top. The newest one goes first.
+Changelogs are in [`changelog.md`](changelog.md), a plain text file with the newest version on top. Start each version with `# 1.1.0 - January 1, 2027`, each section with `## In-game additions` and each change with `- `. Two spaces before the `- ` make it a detail of the line above, and backticks around a command show it in a dark box like on Discord, with a label when you point at it ("Discord command" under a heading with Discord in it, otherwise "In-game command").
 
 If you change `style.css` or `site.js`, raise the `?v=` number on their links in `index.html`, `404.html`, `privacy/index.html`, `staff/index.html`, `faq/index.html`, `rules/index.html` and `updates/index.html`, so browsers don't mix old and new files.
 
