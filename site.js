@@ -170,6 +170,11 @@ function readUpdates(text) {
       section = null;
     } else if (list.length && words) {
       const { sections } = list.at(-1);
+      const edition = !section && words.match(/^(java|bedrock):?\s+(none|\d[\w. -]*)$/i);
+      if (edition) {
+        list.at(-1)[edition[1].toLowerCase()] = edition[2];
+        continue;
+      }
       const heading = mark?.startsWith('#');
       if (heading || !section) sections.push(section = { heading: heading ? words.replaceAll('**', '') : '', lines: [] });
       if (!heading) section.lines.push({ words, bullet: !!mark, detail: indent.length > 1 });
@@ -194,7 +199,23 @@ function showUpdates(list) {
   const back = document.querySelector('.back');
   back.textContent = 'All updates';
   back.href = '/updates/';
+  const latest = list[0].version;
+  const old = update !== list[0];
+  if (old) {
+    const sign = add(updates, 'p', 'archived', '');
+    add(sign, 'b', '', 'Deprecated');
+    sign.append("This is an archived version that isn't live anymore. ");
+    add(sign, 'a', '', `See ${latest}`).href = '?v=' + encodeURIComponent(latest);
+  }
   if (update.date) add(updates, 'p', 'sub', update.date);
+  if (update.java) add(updates, 'p', 'sub', `Minecraft Java ${update.java}`);
+  if (update.bedrock) {
+    const bedrock = add(updates, 'p', 'sub', '');
+    if (/^none$/i.test(update.bedrock)) {
+      const note = add(bedrock, 'span', 'notice denied', old ? 'Bedrock was not supported in this version' : 'Bedrock not supported yet');
+      setTimeout(() => note.classList.remove('denied'), 3000);
+    } else bedrock.textContent = `Bedrock ${update.bedrock}`;
+  }
   for (const { heading, lines } of update.sections) {
     const item = add(updates, 'section', '');
     if (heading) add(item, 'h2', '', heading);
@@ -203,9 +224,10 @@ function showUpdates(list) {
       if (bullet) bullets ??= add(item, 'ul', '');
       else bullets = null;
       const line = add(bullets ?? item, bullet ? 'li' : 'p', bullet && detail ? 'detail' : '');
-      for (const part of words.split(/(`[^`]+`|\*\*[^*]+\*\*)/)) {
+      for (const part of words.split(/(`[^`]+`|\*\*[^*]+\*\*|<https?:\/\/[^\s>]+>)/)) {
         const plain = part.replace(/^(`|\*\*)(.+)\1$/, '$2');
-        if (plain === part) line.append(part);
+        if (/^<https?:/.test(part)) add(line, 'a', '', part.slice(1, -1)).href = part.slice(1, -1);
+        else if (plain === part) line.append(part.replace(/\\(?=[^\w\s]|$)/g, ''));
         else if (part[0] === '*') add(line, 'b', '', plain);
         else {
           const code = add(line, 'code', '', plain);

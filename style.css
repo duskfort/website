@@ -156,7 +156,7 @@ h1, .rank { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1
 .still .link::after { animation: none; }
 @media (max-width: 899.98px) { .staff:has(.open) + .link::before { display: none; } }
 .staff:not(:has(.open)) + .link::after, .staff:not(:has(.open)) + .link .help, .staff:not(:has(.open)) .covering, main:not(:has(.open)) .apply { display: none; }
-.help { position: relative; z-index: 1; width: min(296px, 100%); margin: 0 auto; padding: 10px; font-size: .625rem; line-height: 1.6; text-align: center; background: #5f4128; border: 4px solid #000; box-shadow: inset -3px -3px 0 #45301d, inset 3px 3px 0 #7d5736; }
+.help, .archived { position: relative; z-index: 1; width: min(296px, 100%); margin: 0 auto; padding: 10px; font-size: .625rem; line-height: 1.6; text-align: center; background: #5f4128; border: 4px solid #000; box-shadow: inset -3px -3px 0 #45301d, inset 3px 3px 0 #7d5736; }
 .rank { padding: 12px 0; }
 .rank + .staff { margin-top: 0; padding: 110px 0 0; }
 .apply { width: min(380px, 100%); margin: 10px 0; text-align: center; }
@@ -204,6 +204,8 @@ h1, .rank { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.25rem, 6vw, 1
 
 .updates { margin-top: 22px; }
 .updates > .sub { margin: 0; text-align: center; }
+.updates .archived { width: min(420px, 100%); margin-bottom: 18px; line-height: 1.8; }
+.archived b { display: block; font-size: .75rem; }
 .updates h2 { width: fit-content; margin: 0 auto 12px; padding: 8px 12px; line-height: 1.6; background: #1f1f1f; text-shadow: none; }
 .updates ul { margin: 0; padding-left: 20px; list-style: '- '; font-size: .625rem; line-height: 2.4; text-align: left; }
 .updates li + li { margin-top: 4px; }

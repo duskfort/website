@@ -1,4 +1,6 @@
 # 1.2.0 - December 23, 2026
+Java 26.4.1
+Bedrock none
 ## In-game Additions
 - `/playtime`: Lists who has played the most
 - Admins can now bypass land claims
@@ -12,6 +14,8 @@
 - Added a Active Members role on Discord with in-game hook for Admins to add players manually
 
 # 1.1.0 - December 23, 2026
+Java 26.4.1
+Bedrock none
 ## In-game Additions
 - `/claim`: opens a GUI where you can  claim and manage land to protect your builds
 - `/settings`: ranked members can now toggle their prefix
@@ -26,6 +30,8 @@
 - (in-game) Our MOTD now shows which version release it's running \:)
 
 # 1.0.0 - December 22, 2026
+Java 26.4.1
+Bedrock none
 ## In-game Additions
 - `/rtp`: teleport to a random safe spot
 - `/home`, `/sethome`, `/delhome`, `/homes`: your personal five homes
