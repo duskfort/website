@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "WebSite", "name": "Duskfort", "url": "https://duskfort.com/" }</script>
-  <link rel="stylesheet" href="/style.css?v=19">
+  <link rel="stylesheet" href="/style.css?v=21">
 </head>
 <body>
   <canvas class="stars" aria-hidden="true"></canvas>
@@ -25,7 +25,7 @@
     <div class="box">
       <img class="logo" src="/logo.png" alt="Duskfort castle logo" width="160" height="160">
       <h1>DUSKFORT</h1>
-      <p class="sub">Minecraft survival server<br>Java <span data-config="java"></span><br>Bedrock <span data-config="bedrock"></span></p>
+      <p class="sub">Minecraft survival server<br>Java <span data-config="java"></span><br><span id="edition">Bedrock <span data-config="bedrock"></span></span></p>
       <button class="btn stone ip" type="button"><span data-config="ip"></span><span class="hint">Click to copy IP</span></button>
       <p class="sr-only" id="status" aria-live="polite"></p>
       <a class="btn discord" href="/discord">Join our Discord</a>
@@ -38,12 +38,27 @@
         <button class="btn stone" type="button" aria-controls="java" aria-pressed="true">Java</button>
         <button class="btn stone" type="button" aria-controls="bedrock" aria-pressed="false">Bedrock</button>
       </div>
+      <nav class="info" aria-label="About the server">
+        <a class="btn stone" href="/rules/">Rules</a>
+        <a class="btn stone" href="/faq/">FAQ</a>
+        <a class="btn stone" href="/updates/">Updates</a>
+      </nav>
       <ol id="java" role="list" aria-label="Java steps">
         <li>Open Minecraft Java Edition <span data-config="java"></span></li>
         <li>Multiplayer, then Add Server</li>
         <li>Server Address: <b data-config="ip"></b></li>
         <li>Done, then join</li>
       </ol>
+      <div class="scene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="land"></div>
+        <div class="sheep"></div>
+        <div class="walk"><div class="traveler"></div></div>
+        <div class="gate"><div class="door"></div></div>
+        <div class="night"></div>
+        <div class="moon"></div>
+        <div class="lit"></div>
+      </div>
       <ol id="bedrock" role="list" aria-label="Bedrock steps" hidden>
         <li>Open Minecraft (Bedrock) <span data-config="bedrock"></span></li>
         <li>Play, Servers tab, then Add Server</li>
@@ -56,15 +71,15 @@
     </div>
     <div class="source">
       <p>This site is open source.<br><a href="https://github.com/duskfort/website" target="_blank" rel="noopener">View it on GitHub<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
-      <p>Read the <a href="/rules/">rules</a> or the <a href="/faq/">FAQ</a><br><a href="mailto:developer@duskfort.com">developer@duskfort.com</a></p>
+      <p>Questions or trouble?<br><a href="mailto:developer@duskfort.com">developer@duskfort.com</a></p>
       <p><a href="/staff/">Meet the staff</a><br><a href="/privacy/">Privacy policy</a></p>
     </div>
   </main>
   <footer class="ground">
     <button class="btn stone pause" type="button">Pause animations</button>
-    <p>Not approved by or associated with Mojang or Microsoft.</p>
+    <p>Not an official Minecraft server. Not approved by or associated with Mojang or Microsoft.</p>
   </footer>
   <script src="/config.js"></script>
-  <script src="/site.js?v=19"></script>
+  <script src="/site.js?v=21"></script>
 </body>
 </html>

@@ -158,6 +158,64 @@ if (rules) for (const { heading, list } of CONFIG.rules) {
   }
 }
 
+const updates = document.querySelector('.updates');
+function readUpdates(text) {
+  const list = [];
+  let section;
+  for (const line of text.split(/\r?\n/)) {
+    const [, indent, mark, words] = line.match(/^(\s*)(#+\s|[-*•]\s)?\s*(.*?)\s*$/);
+    if (mark === '# ' && !indent) {
+      const [version, ...date] = words.split(/\s+[-–—|]\s+/);
+      list.push({ version, date: date.join(' - '), sections: [] });
+      section = null;
+    } else if (list.length && words) {
+      const { sections } = list.at(-1);
+      const heading = mark?.startsWith('#');
+      if (heading || !section) sections.push(section = { heading: heading ? words : '', lines: [] });
+      if (!heading) section.lines.push({ words, bullet: !!mark, detail: indent.length > 1 });
+    }
+  }
+  return list;
+}
+function showUpdates(list) {
+  const update = list.find(u => u.version === new URLSearchParams(location.search).get('v'));
+  if (!update) {
+    list.forEach(({ version, date }, i) => {
+      const link = add(updates, 'a', 'btn stone version');
+      link.href = '?v=' + encodeURIComponent(version);
+      add(link, 'span', '', version);
+      if (!i) add(link, 'span', 'latest', 'Latest');
+      add(link, 'span', 'date', date);
+    });
+    return;
+  }
+  document.title = `${update.version} · Duskfort updates`;
+  document.querySelector('h1').textContent = update.version;
+  const back = document.querySelector('.back');
+  back.textContent = 'All updates';
+  back.href = '/updates/';
+  if (update.date) add(updates, 'p', 'sub', update.date);
+  for (const { heading, lines } of update.sections) {
+    const item = add(updates, 'section', '');
+    if (heading) add(item, 'h2', '', heading);
+    let bullets;
+    for (const { words, bullet, detail } of lines) {
+      if (bullet) bullets ??= add(item, 'ul', '');
+      else bullets = null;
+      const line = add(bullets ?? item, bullet ? 'li' : 'p', bullet && detail ? 'detail' : '');
+      for (const part of words.split(/(`[^`]+`|\*\*[^*]+\*\*)/)) {
+        const plain = part.replace(/^(`|\*\*)(.+)\1$/, '$2');
+        if (plain === part) line.append(part);
+        else add(line, 'b', '', plain);
+      }
+    }
+  }
+}
+if (updates) fetch('/changelog.md', { cache: 'no-cache' })
+  .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
+  .then(text => showUpdates(readUpdates(text)))
+  .catch(() => add(updates, 'p', 'sub', "Couldn't load the updates. Please try again in a minute."));
+
 const tabs = document.querySelectorAll('.tabs button');
 function pick(tab) {
   tabs.forEach(t => {
@@ -165,8 +223,28 @@ function pick(tab) {
     document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
   });
 }
-tabs.forEach(t => t.addEventListener('click', () => pick(t)));
-if (tabs.length && matchMedia('(pointer: coarse)').matches) pick(tabs[1]);
+const noBedrock = CONFIG.bedrock === 'none';
+const notice = document.getElementById('edition');
+let denied;
+function deny() {
+  const status = document.getElementById('status');
+  const mark = on => [tabs[1], notice].forEach(el => el.classList.toggle('denied', on));
+  mark(false);
+  void notice.offsetWidth;
+  mark(true);
+  notice.scrollIntoView({ block: 'nearest', behavior: root.classList.contains('still') ? 'instant' : 'smooth' });
+  status.textContent = notice.textContent;
+  clearTimeout(denied);
+  denied = setTimeout(() => { mark(false); status.textContent = ''; }, 3000);
+}
+if (tabs.length && noBedrock) {
+  notice.textContent = "Bedrock isn't supported yet";
+  notice.className = 'notice';
+  tabs[1].setAttribute('aria-disabled', 'true');
+  tabs[1].setAttribute('aria-describedby', 'edition');
+}
+tabs.forEach(t => t.addEventListener('click', () => (noBedrock && t === tabs[1] ? deny() : pick(t))));
+if (tabs.length && !noBedrock && matchMedia('(pointer: coarse)').matches) pick(tabs[1]);
 
 const ip = document.querySelector('.ip');
 if (ip) ip.addEventListener('click', async () => {
